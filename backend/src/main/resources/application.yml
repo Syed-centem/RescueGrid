@@ -1,0 +1,47 @@
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
+spring:
+  application:
+    name: rescuegrid
+  datasource:
+    url: ${RESCUEGRID_DB_URL:jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:rescuegrid}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${RESCUEGRID_DB_USER:${MYSQLUSER:root}}
+    password: ${RESCUEGRID_DB_PASSWORD:${MYSQLPASSWORD:}}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 25
+      minimum-idle: 5
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+rescuegrid:
+  tcp:
+    enabled: ${RESCUEGRID_TCP_ENABLED:true}
+    port: ${RESCUEGRID_TCP_PORT:9090}
+    hmac-secret: ${RESCUEGRID_TCP_HMAC_SECRET:RescueGrid-Telemetry-HMAC-2026-Key-32B!}
+  jwt:
+    secret: ${RESCUEGRID_JWT_SECRET:RescueGrid-JWT-Signing-Key-2026-Super-Secure-256Bit-Minimum-Length}
+    expiration-ms: 86400000
+  wal:
+    path: ${RESCUEGRID_WAL_PATH:./data/rescuegrid.wal}
+    size-bytes: 4194304
+  overpass:
+    url: ${RESCUEGRID_OVERPASS_URL:https://overpass-api.de/api/interpreter}
+    timeout-ms: 12000
+  heartbeat:
+    timeout-ms: 15000
+    missed-threshold: 3

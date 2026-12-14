@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/internalsdrawer.tsx","./src/components/livemap.tsx","./src/components/navbar.tsx","./src/lib/api.ts","./src/lib/offlinequeue.ts","./src/lib/ws.ts","./src/pages/dispatchpage.tsx","./src/pages/hospitalpage.tsx","./src/pages/responderpage.tsx","./src/pages/sospage.tsx"],"errors":true,"version":"5.7.3"}
