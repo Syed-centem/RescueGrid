@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rescuegrid-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/internals/metrics
+    envVars:
+      - key: RESCUEGRID_TCP_ENABLED
+        value: "true"
+      - key: RESCUEGRID_TCP_PORT
+        value: "9090"
+      - key: RESCUEGRID_DB_URL
+        sync: false
+      - key: RESCUEGRID_DB_USER
+        sync: false
+      - key: RESCUEGRID_DB_PASSWORD
+        sync: false
+      - key: RESCUEGRID_JWT_SECRET
+        generateValue: true
+      - key: RESCUEGRID_TCP_HMAC_SECRET
+        generateValue: true
